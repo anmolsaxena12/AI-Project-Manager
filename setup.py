@@ -9,7 +9,8 @@ setup(
     packages=find_packages(),
     install_requires=[
         "langchain>=0.1.0",
-        "langchain-openai>=0.0.5",
+        "langchain-google-genai>=0.0.6",
+        "google-generativeai>=0.3.0",
         "langgraph>=0.0.20",
         "pydantic>=2.5.0",
         "python-dotenv>=1.0.0",

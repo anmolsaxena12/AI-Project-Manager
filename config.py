@@ -6,8 +6,8 @@ from typing import Optional
 class Settings(BaseSettings):
     """Application settings loaded from environment variables."""
     
-    # OpenAI
-    openai_api_key: str
+    # Google Gemini
+    gemini_api_key: str
     
     # Jira
     jira_server: str

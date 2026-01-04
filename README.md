@@ -40,7 +40,10 @@ The system uses a multi-agent architecture where specialized agents work togethe
    ```bash
    pip install -r requirements.txt
    ```
-3. Copy `.env.example` to `.env` and fill in your credentials
+3. Copy `env.example` to `.env` and fill in your credentials:
+   ```bash
+   cp env.example .env
+   ```
 4. Run the application:
    ```bash
    python main.py
@@ -54,7 +57,7 @@ Configure your Jira and GitHub credentials in `.env`:
 - `JIRA_EMAIL`: Your Jira email
 - `JIRA_API_TOKEN`: Your Jira API token
 - `GITHUB_TOKEN`: Your GitHub personal access token
-- `OPENAI_API_KEY`: Your OpenAI API key
+- `GEMINI_API_KEY`: Your Google Gemini API key (get it from https://makersuite.google.com/app/apikey)
 
 ## Usage
 

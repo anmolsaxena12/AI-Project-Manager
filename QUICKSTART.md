@@ -9,12 +9,24 @@
 
 2. **Set up environment variables:**
    ```bash
-   cp .env.example .env
+   cp env.example .env
    # Edit .env with your credentials
+   ```
+   
+   Or create `.env` manually with the following variables:
+   ```
+   GEMINI_API_KEY=your_gemini_api_key_here
+   JIRA_SERVER=https://your-domain.atlassian.net
+   JIRA_EMAIL=your_email@example.com
+   JIRA_API_TOKEN=your_jira_api_token
+   GITHUB_TOKEN=your_github_personal_access_token
+   GITHUB_ORG=your_organization
+   LOG_LEVEL=INFO
+   MAX_CONCURRENT_AGENTS=4
    ```
 
 3. **Configure your credentials:**
-   - `OPENAI_API_KEY`: Your OpenAI API key
+   - `GEMINI_API_KEY`: Your Google Gemini API key (get it from https://makersuite.google.com/app/apikey)
    - `JIRA_SERVER`: Your Jira instance URL (e.g., https://your-domain.atlassian.net)
    - `JIRA_EMAIL`: Your Jira email
    - `JIRA_API_TOKEN`: Your Jira API token (create at https://id.atlassian.com/manage-profile/security/api-tokens)

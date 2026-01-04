@@ -4,8 +4,9 @@ from typing import Dict, Any, List
 from datetime import datetime
 import logging
 
-from langchain_openai import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain.prompts import ChatPromptTemplate
+import google.generativeai as genai
 
 import sys
 import os
@@ -20,15 +21,20 @@ logger = logging.getLogger(__name__)
 class BaseAgent(ABC):
     """Base class for all agents."""
     
-    def __init__(self, name: str, model_name: str = "gpt-4"):
+    def __init__(self, name: str, model_name: str = "gemini-pro"):
         """Initialize the agent."""
         self.name = name
-        self.llm = ChatOpenAI(
+        
+        # Configure Gemini API
+        genai.configure(api_key=settings.gemini_api_key)
+        
+        # Initialize LangChain Gemini integration
+        self.llm = ChatGoogleGenerativeAI(
             model=model_name,
             temperature=0.3,
-            openai_api_key=settings.openai_api_key
+            google_api_key=settings.gemini_api_key
         )
-        logger.info(f"Initialized {self.name} agent")
+        logger.info(f"Initialized {self.name} agent with Gemini model: {model_name}")
     
     @abstractmethod
     async def analyze(self, context: Dict[str, Any]) -> AgentResult:
